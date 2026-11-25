@@ -1,0 +1,8 @@
+bin/
+obj/
+_site/
+artifacts/
+*.user
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

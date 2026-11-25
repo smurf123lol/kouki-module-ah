@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Kouki.Ah</RootNamespace>
+    <AssemblyName>Kouki.Ah</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(KoukiRoot)\Kouki.PluginHost\Kouki.PluginHost.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Shimi\Shimi.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Mugura\Kouki.Mugura.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Kagedama.Contracts\Kouki.Kagedama.Contracts.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Kagedama.Transport\Kouki.Kagedama.Transport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\module.json" Link="module.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Ассеты страницы аудита уезжают в сборку: stage раскладывает модуль dll-ками, wwwroot не копируется. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Web\Assets\review.css" LogicalName="Kouki.Ah.Web.Assets.review.css" />
+    <EmbeddedResource Include="Web\Assets\review.js" LogicalName="Kouki.Ah.Web.Assets.review.js" />
+  </ItemGroup>
+
+</Project>
